@@ -155,11 +155,15 @@
                 return;
             }
 
+            var selfEnrollment = $results.closest('.ew-enrollment-wrapper').data('self-enrollment') === 1;
             var html = '';
+
             students.forEach(function(student) {
                 html += '<div class="ew-student-result-item" data-cedula="' + EWStudentSearch.escapeHtml(student.cedula) + '" data-name="' + EWStudentSearch.escapeHtml(student.name) + '">';
                 html += '<span class="ew-student-name">' + EWStudentSearch.escapeHtml(student.name) + '</span>';
-                html += '<span class="ew-student-cedula">(' + EWStudentSearch.escapeHtml(student.cedula) + ')</span>';
+                if (!selfEnrollment) {
+                    html += '<span class="ew-student-cedula">(' + EWStudentSearch.escapeHtml(student.cedula) + ')</span>';
+                }
                 html += '</div>';
             });
 
@@ -180,6 +184,12 @@
 
             // Set hidden input value
             $hiddenInput.val(cedula);
+
+            // Auto-fill guardian_name with student name in self-enrollment mode
+            var $wrapper = $field.closest('.ew-enrollment-wrapper');
+            if ($wrapper.data('self-enrollment') === 1) {
+                $wrapper.find('[name="guardian_name"]').val(name);
+            }
 
             // Show selected student
             $selected.html(
@@ -206,6 +216,13 @@
 
             // Clear values
             $hiddenInput.val('');
+
+            // Clear auto-filled guardian_name in self-enrollment mode
+            var $wrapper = $field.closest('.ew-enrollment-wrapper');
+            if ($wrapper.data('self-enrollment') === 1) {
+                $wrapper.find('[name="guardian_name"]').val('');
+            }
+
             $selected.removeClass('ew-active').empty();
             $field.removeClass('ew-has-selection');
 
