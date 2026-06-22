@@ -24,7 +24,8 @@ if (!defined('ABSPATH')) {
 ?>
 
 <div class="ew-enrollment-wrapper" data-enrollment-id="<?php echo esc_attr($enrollment_id); ?>"
-    data-course-id="<?php echo esc_attr($course_id); ?>">
+    data-course-id="<?php echo esc_attr($course_id); ?>"
+    <?php if ($self_enrollment): ?>data-self-enrollment="1"<?php endif; ?>>
     <div>
         <h2 style="font-size: 20px;font-weight: 600;"><?php echo esc_html($enrollment_name) ?></h2>
     </div>
@@ -105,19 +106,25 @@ if (!defined('ABSPATH')) {
                             </div>
                         </div>
 
-                        <div class="ew-form-field">
-                            <label for="ew-guardian-name-<?php echo esc_attr($enrollment_id); ?>">
-                                <?php esc_html_e('Nombre de la Madre', 'enrollment-workshop'); ?> <span
-                                    class="required">*</span>
-                            </label>
-                            <input type="text" name="guardian_name"
-                                id="ew-guardian-name-<?php echo esc_attr($enrollment_id); ?>" required />
-                        </div>
+                        <?php if ($self_enrollment): ?>
+                            <input type="hidden" name="guardian_name"
+                                id="ew-guardian-name-<?php echo esc_attr($enrollment_id); ?>" />
+                        <?php else: ?>
+                            <div class="ew-form-field">
+                                <label for="ew-guardian-name-<?php echo esc_attr($enrollment_id); ?>">
+                                    <?php esc_html_e('Nombre de la Madre', 'enrollment-workshop'); ?> <span class="required">*</span>
+                                </label>
+                                <input type="text" name="guardian_name"
+                                    id="ew-guardian-name-<?php echo esc_attr($enrollment_id); ?>" required />
+                            </div>
+                        <?php endif; ?>
 
                         <div class="ew-form-field">
                             <label for="ew-guardian-cedula-<?php echo esc_attr($enrollment_id); ?>">
-                                <?php esc_html_e('Cédula de la Madre', 'enrollment-workshop'); ?> <span
-                                    class="required">*</span>
+                                <?php echo $self_enrollment
+                                    ? esc_html__('Cédula del Estudiante', 'enrollment-workshop')
+                                    : esc_html__('Cédula de la Madre', 'enrollment-workshop'); ?>
+                                <span class="required">*</span>
                             </label>
                             <input type="text" name="guardian_cedula"
                                 id="ew-guardian-cedula-<?php echo esc_attr($enrollment_id); ?>" required />
@@ -172,12 +179,16 @@ if (!defined('ABSPATH')) {
                                 <strong><?php esc_html_e('Taller:', 'enrollment-workshop'); ?></strong>
                                 <span class="ew-summary-enrollment"><?php echo esc_html($course_name); ?></span>
                             </li>
+                            <?php if (!$self_enrollment): ?>
                             <li>
                                 <strong><?php esc_html_e('Nombre de la Madre:', 'enrollment-workshop'); ?></strong>
                                 <span class="ew-summary-guardian-name"></span>
                             </li>
+                            <?php endif; ?>
                             <li>
-                                <strong><?php esc_html_e('Cédula de la Madre:', 'enrollment-workshop'); ?></strong>
+                                <strong><?php echo $self_enrollment
+                                    ? esc_html__('Cédula del Estudiante:', 'enrollment-workshop')
+                                    : esc_html__('Cédula de la Madre:', 'enrollment-workshop'); ?></strong>
                                 <span class="ew-summary-guardian-cedula"></span>
                             </li>
                             <li>
