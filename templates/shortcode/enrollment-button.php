@@ -141,9 +141,11 @@ if (!defined('ABSPATH')) {
                         <div class="ew-enrollment-disclaimer">
                             <h3><?php esc_html_e('Información importante', 'enrollment-workshop'); ?></h3>
                             <ol>
+                                <?php if (!$self_enrollment): ?>
                                 <li>
                                     <?php esc_html_e('La matrícula solo puede realizarse con identificación de la madre registrada.', 'enrollment-workshop'); ?>
                                 </li>
+                                <?php endif; ?>
                                 <li>
                                     <?php esc_html_e('Cada estudiante puede matricularse en un único taller.', 'enrollment-workshop'); ?>
                                 </li>
