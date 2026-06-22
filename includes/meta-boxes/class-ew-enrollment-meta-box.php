@@ -67,6 +67,7 @@ class EW_Enrollment_Meta_Box {
         $students   = get_post_meta( $post->ID, '_ew_students', true );
         $courses    = get_post_meta( $post->ID, '_ew_courses', true );
         $quotas     = get_post_meta( $post->ID, '_ew_course_quotas', true );
+        $self_enrollment = get_post_meta( $post->ID, '_ew_self_enrollment', true );
 
         if ( ! is_array( $students ) ) {
             $students = array();
@@ -113,6 +114,16 @@ class EW_Enrollment_Meta_Box {
             <div class="ew-field">
                 <label for="ew_end_date"><?php esc_html_e( 'Fecha de Fin', 'enrollment-workshop' ); ?></label>
                 <input type="datetime-local" id="ew_end_date" name="ew_end_date" value="<?php echo esc_attr( $end_date ); ?>" class="widefat" />
+            </div>
+
+            <div class="ew-field">
+                <label>
+                    <input type="checkbox" name="ew_self_enrollment" value="1" <?php checked( $self_enrollment, '1' ); ?> />
+                    <?php esc_html_e( 'Modo auto-matrícula', 'enrollment-workshop' ); ?>
+                </label>
+                <p class="description">
+                    <?php esc_html_e( 'El estudiante se matricula por su cuenta. Asegúrese de registrar la cédula del estudiante en el campo "Autorizado" de la lista.', 'enrollment-workshop' ); ?>
+                </p>
             </div>
 
             <div class="ew-field">
@@ -234,6 +245,10 @@ class EW_Enrollment_Meta_Box {
             $courses = array_map( 'intval', $_POST['ew_courses'] );
         }
         update_post_meta( $post_id, '_ew_courses', $courses );
+
+        // Save self enrollment
+        $self_enrollment = isset( $_POST['ew_self_enrollment'] ) ? '1' : '';
+        update_post_meta( $post_id, '_ew_self_enrollment', $self_enrollment );
 
         // Save per-course quotas (empty or 0 = use LearnPress capacity)
         $quotas = array();
