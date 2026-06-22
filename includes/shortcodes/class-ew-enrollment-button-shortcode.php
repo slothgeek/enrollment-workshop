@@ -57,6 +57,7 @@ class EW_Enrollment_Button_Shortcode {
         $end_date   = get_post_meta( $enrollment_id, '_ew_end_date', true );
         $students   = get_post_meta( $enrollment_id, '_ew_students', true );
         $courses    = get_post_meta( $enrollment_id, '_ew_courses', true );
+        $self_enrollment = get_post_meta( $enrollment_id, '_ew_self_enrollment', true ) === '1';
 
         if ( ! is_array( $courses ) ) {
             $courses = array();
@@ -107,6 +108,7 @@ class EW_Enrollment_Button_Shortcode {
             'is_active'       => $is_active,
             'inactive_reason' => $inactive_reason,
             'capacity'        => $capacity_info,
+            'self_enrollment' => $self_enrollment,
         );
 
         return $this->load_template( $data );
