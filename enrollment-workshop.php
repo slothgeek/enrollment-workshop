@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Enrollment Workshop
  * Description: Gestiona matrículas de estudiantes en cursos de LearnPress.
- * Version: 1.3.1
+ * Version: 1.4.0
  * Author: Jorge Castrillo
  * Author URI: https://www.slothgeek.com
  * Text Domain: enrollment-workshop
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants
-define( 'EW_VERSION', '1.0.0' );
+define( 'EW_VERSION', '1.4.0' );
 define( 'EW_PLUGIN_FILE', __FILE__ );
 define( 'EW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
